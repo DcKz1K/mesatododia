@@ -46,11 +46,11 @@ function sample(id){
  openModal('<img class="sample-cover" src="'+r.image+'" alt="">'+marker(esc(r.categoryLabel))+heading(esc(r.title))+'<div class="sample-facts">'+facts.map(s=>'<span>'+s+'</span>').join('')+'</div><p class="small">Valores nutricionais por porção. Preços e composição são estimativas.</p><h3>Ingredientes</h3><ul>'+r.ingredients.map(i=>'<li>'+esc(i)+'</li>').join('')+'</ul><h3>Modo de preparo</h3><ol>'+r.steps.map(s=>'<li>'+esc(s)+'</li>').join('')+'</ol><button class="btn" data-plans>Ver planos</button>','sample');
 }
 function upgrade(){
- const value=special?'19,90':'27';
+ const value='19,90';
  openModal(marker('Antes de seguir com o Básico')+heading('Quer levar o kit <em>completo?</em>')+
  '<p>O Premium inclui o mesmo e-book com as 150 receitas e acrescenta o app com favoritos, o planner semanal e o guia de substituições.</p>'+
  '<div class="price"><del>R$ 37</del> <span>R$</span> '+value+'</div><p>7 dias de garantia nos dois planos.</p>'+
- action('Escolher Premium por R$ '+value,'premium')+'<button class="secondary" data-buy="basico">Continuar com o Básico por R$ 10</button>');
+ action('Escolher Premium por R$ '+value,'saida')+'<button class="secondary" data-buy="basico">Continuar com o Básico por R$ 10</button>');
 }
 function checkout(key){
  const selected=key==='premium'&&special?'saida':key;
@@ -66,9 +66,9 @@ function checkout(key){
 function result(){
  openModal(marker('Oferta liberada')+heading('Premium por <em>R$ 19,90.</em>')+'<p>Você leva o e-book, o app e os dois bônus, com a mesma garantia de 7 dias.</p>'+action('Acessar o Premium por R$ 19,90','saida')+'<button class="secondary" data-dismiss>Continuar na página</button>','wheel-offer');
 }
-function exitOffer(manual=false){
- if(modal.open||checkoutStarted||(!manual&&(seen||special)))return;
- seen=true;remember('saida');if(special){result();return}
+function exitOffer(){
+ if(modal.open||checkoutStarted||seen||special)return;
+ seen=true;remember('saida');
  const benefits = [
   ['Planner', 'semanal'],
   ['Biblioteca', 'no celular'],
@@ -95,7 +95,6 @@ function exitOffer(manual=false){
  };
 }
 document.getElementById('basic').onclick=upgrade;
-document.getElementById('leaving').onclick=()=>exitOffer(true);
 document.addEventListener('click',e=>{
  const el=e.target.closest('button');if(!el)return;
  if(el.hasAttribute('data-sample'))sample(Number(el.dataset.sample));
