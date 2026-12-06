@@ -69,12 +69,29 @@ function result(){
 function exitOffer(manual=false){
  if(modal.open||checkoutStarted||(!manual&&(seen||special)))return;
  seen=true;remember('saida');if(special){result();return}
- const slices=['Premium','✧','✦','✧','✦','✧'].map((label,i)=>'<span style="--angle:'+i*60+'deg">'+label+'</span>').join('');
- openModal('<div class="wheelbox" aria-hidden="true"><div class="wheel">'+slices+'</div></div>'+marker('Oferta de saída')+heading('Um giro para levar<br>o <em>Premium.</em>')+'<p>Gire para liberar o preço garantido de <strong>R$ 19,90</strong> no kit completo.</p><button class="btn" id="spin">Girar e liberar minha oferta</button><button class="secondary" data-dismiss>Agora não</button>','wheel-offer');
+ const benefits = [
+  ['Planner', 'semanal'],
+  ['Biblioteca', 'no celular'],
+  ['Premium', 'R$ 19,90'],
+  ['Guia de', 'substituições'],
+  ['150 receitas', 'em PDF'],
+  ['Desconto de', 'R$ 7,10']
+ ];
+ const slices = benefits.map(([first, second], index) => {
+  const angle = (index * 60 + 30) * Math.PI / 180;
+  const x = 50 + 33 * Math.sin(angle);
+  const y = 50 - 33 * Math.cos(angle);
+  const winner = index === 2 ? ' winner' : '';
+  return `<span class="wheel-label${winner}" style="left:${x}%;top:${y}%"><span>${first}<br>${second}</span></span>`;
+ }).join('');
+ const wheel = '<div class="wheelbox" aria-hidden="true"><div class="wheel">'+slices+'</div><div class="wheel-hub"><img src="./assets/marca.svg" alt=""></div></div>';
+ openModal(marker('Oferta de saída')+heading('Seu kit completo por <em>R$ 19,90.</em>')+
+  '<p>Os benefícios da roleta vêm juntos. Gire para liberar o Premium com <strong>R$ 7,10 de desconto</strong> sobre o plano de R$ 27.</p>'+
+  wheel+'<button class="btn" id="spin">Girar e liberar meu Premium</button><button class="secondary" data-dismiss>Agora não</button>','wheel-offer');
  document.getElementById('spin').onclick=e=>{
   e.currentTarget.disabled=true;e.currentTarget.textContent='Liberando oferta…';body.querySelector('.wheel').classList.add('turn');
   special=true;remember('especial');refreshPrice();
-  spinTimer=setTimeout(()=>{if(modal.open)result()},reducedMotion.matches?40:1750);
+  spinTimer=setTimeout(()=>{if(modal.open)result()},reducedMotion.matches?300:3050);
  };
 }
 document.getElementById('basic').onclick=upgrade;
