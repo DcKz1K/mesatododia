@@ -1,0 +1,8 @@
+ .conversas {padding-block:clamp(40px,6vw,80px);display:grid;grid-template-columns:1fr minmax(0,390px);gap:50px;align-items:center;max-width:990px}
+.conversas h2 {margin:14px 0 18px}
+.conversas p {color:var(--muted);max-width:33em}
+.conversa-trilho {display:flex;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:16px;border:1px solid var(--edge);scrollbar-width:thin}
+.conversa-trilho img {display:block;width:100%;min-width:100%;height:auto;scroll-snap-align:center}
+.conversa-controle {display:flex;align-items:center;justify-content:center;gap:16px;margin-top:12px}
+.conversa-controle button {background:var(--panel);border:1px solid var(--edge);border-radius:50%;width:44px;height:44px;font-size:21px;color:var(--paper)}
+@media(max-width:720px){.conversas{grid-template-columns:minmax(0,1fr);gap:22px}.conversa-painel{width:min(100%,390px);margin:auto}}
