@@ -59,7 +59,17 @@ function checkout(key){
  const raw=(window.CHECKOUT_MESA?.[selected]||'').trim();
  let url;
  try{url=new URL(raw)}catch{/* No destination configured. */}
- if(url?.protocol==='https:'&&url.hostname&&!url.username&&!url.password){checkoutStarted=true;window.location.assign(url.href);return}
+ if(url?.protocol==='https:'&&url.hostname&&!url.username&&!url.password){
+  const campaign = new URLSearchParams(window.location.search);
+  for (const [key, value] of campaign) {
+   if ((/^utm_[a-z0-9_]+$/i.test(key) || key === 'src') && value && !url.searchParams.has(key)) {
+    url.searchParams.set(key, value);
+   }
+  }
+  checkoutStarted=true;
+  window.location.assign(url.href);
+  return;
+ }
  const [name,price]=options[selected];
  openModal(marker('Plano selecionado')+heading(name+' por R$ '+price)+'<p>O checkout deste plano ainda está indisponível. Tente novamente mais tarde.</p><button class="btn" data-plans>Voltar aos planos</button>');
 }
