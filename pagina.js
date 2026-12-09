@@ -14,7 +14,7 @@ function remember(key){try{sessionStorage.setItem('mesa.lp.'+key,'1')}catch{/* S
 let special=stored('especial'),seen=stored('saida'),focusTarget=null,spinTimer=0,checkoutStarted=false;
 function refreshPrice(){document.querySelectorAll('[data-price]').forEach(el=>el.textContent=special?'19,90':'27')}
 refreshPrice();
-rail.innerHTML=samples.map(r=>'<article class="card"><button type="button" data-sample="'+r.id+'" aria-label="Abrir ficha de '+esc(r.title)+'"><img src="'+r.image+'" alt="" loading="lazy"><div class="card-content"><span class="card-cat">'+esc(r.categoryLabel)+'</span><h3>'+esc(r.title)+'</h3><div class="card-meta"><b>'+r.protein+' g de proteína</b><span>≈ '+money.format(r.cost)+' / porção ↗</span></div></div></button></article>').join('');
+rail.innerHTML=samples.map(r=>'<article class="card"><button type="button" data-sample="'+r.id+'" aria-label="Abrir ficha de '+esc(r.title)+'"><img src="'+r.image+'" srcset="'+r.thumbnailSrcset+'" sizes="(max-width: 680px) min(80vw, 340px), (max-width: 950px) 36vw, min(31vw, 400px)" width="640" height="344" style="height:auto" decoding="async" alt="" loading="lazy"><div class="card-content"><span class="card-cat">'+esc(r.categoryLabel)+'</span><h3>'+esc(r.title)+'</h3><div class="card-meta"><b>'+r.protein+' g de proteína</b><span>≈ '+money.format(r.cost)+' / porção ↗</span></div></div></button></article>').join('');
 function arrows(){
  document.getElementById('prev').disabled=rail.scrollLeft<2;
  document.getElementById('next').disabled=rail.scrollLeft+rail.clientWidth>=rail.scrollWidth-2;

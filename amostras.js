@@ -27,7 +27,8 @@ window.AMOSTRAS_MESA = [
     "kcal": 513,
     "cost": 3.3,
     "categoryLabel": "Almoço",
-    "image": "./assets/macarrao.webp"
+    "image": "./assets/macarrao.webp",
+    "thumbnailSrcset": "./assets/macarrao-360.webp 360w, ./assets/macarrao-640.webp 640w"
   },
   {
     "id": 21,
@@ -56,7 +57,8 @@ window.AMOSTRAS_MESA = [
     "kcal": 244,
     "cost": 5.22,
     "categoryLabel": "Sobremesas",
-    "image": "./assets/morango.webp"
+    "image": "./assets/morango.webp",
+    "thumbnailSrcset": "./assets/morango-360.webp 360w, ./assets/morango-640.webp 640w"
   },
   {
     "id": 91,
@@ -85,7 +87,8 @@ window.AMOSTRAS_MESA = [
     "kcal": 339,
     "cost": 4.63,
     "categoryLabel": "Jantar",
-    "image": "./assets/sobrecoxa.webp"
+    "image": "./assets/sobrecoxa.webp",
+    "thumbnailSrcset": "./assets/sobrecoxa-360.webp 360w, ./assets/sobrecoxa-640.webp 640w"
   },
   {
     "id": 12,
@@ -114,7 +117,8 @@ window.AMOSTRAS_MESA = [
     "kcal": 309,
     "cost": 5.32,
     "categoryLabel": "Café da manhã",
-    "image": "./assets/torrada.webp"
+    "image": "./assets/torrada.webp",
+    "thumbnailSrcset": "./assets/torrada-360.webp 360w, ./assets/torrada-640.webp 640w"
   },
   {
     "id": 44,
@@ -143,7 +147,8 @@ window.AMOSTRAS_MESA = [
     "kcal": 275,
     "cost": 7.45,
     "categoryLabel": "Lanches",
-    "image": "./assets/prato-44.webp"
+    "image": "./assets/prato-44.webp",
+    "thumbnailSrcset": "./assets/prato-44-360.webp 360w, ./assets/prato-44-412.webp 412w"
   },
   {
     "id": 1,
@@ -170,6 +175,7 @@ window.AMOSTRAS_MESA = [
     "kcal": 284,
     "cost": 3.43,
     "categoryLabel": "Bebidas",
-    "image": "./assets/prato-1.webp"
+    "image": "./assets/prato-1.webp",
+    "thumbnailSrcset": "./assets/prato-1-360.webp 360w, ./assets/prato-1-412.webp 412w"
   }
 ];
